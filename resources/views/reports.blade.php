@@ -639,7 +639,7 @@
     </div>
 
     <!-- Filter Modal -->
-    <div id="filterModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 1000; display: flex; align-items: center; justify-content: center;">
+    <div id="filterModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 1000; align-items: center; justify-content: center;">
         <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2); max-width: 400px; width: 90%;">
             <h2 style="margin-bottom: 20px; font-size: 20px; color: #1F2937;">Filter Campaigns</h2>
             
@@ -711,3 +711,5 @@
             }
         });
     </script>
+</body>
+</html>

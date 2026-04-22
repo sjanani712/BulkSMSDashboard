@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SmsController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -16,6 +17,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/send-sms', function () {
         return view('send-sms-new');
     })->name('send-sms');
+
+    Route::post('/send-sms', [SmsController::class, 'store'])->name('send-sms.store');
 
     Route::get('/reports', function () {
         return view('reports');

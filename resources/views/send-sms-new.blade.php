@@ -288,15 +288,15 @@
         .card {
             background: var(--card-bg);
             border-radius: 12px;
-            padding: 24px;
+            padding: 16px; /* Reduced from 24px */
             border: 1px solid var(--border);
-            margin-bottom: 24px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            margin-bottom: 16px; /* Reduced from 24px */
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
             transition: all 0.3s ease;
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
 
         label {
@@ -333,14 +333,14 @@
         }
 
         textarea {
-            min-height: 140px;
+            min-height: 100px; /* Reduced from 140px */
             resize: vertical;
         }
 
         .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px;
+            gap: 12px; /* Reduced from 20px */
         }
 
         .char-count {
@@ -568,16 +568,18 @@
             display: block;
         }
 
-        /* Content wrapper */
+        /* Content wrapper - Forced Side-by-Side */
         .form-preview-wrapper {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-            align-items: flex-start;
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            gap: 80px !important; /* Further increased gap */
+            align-items: flex-start !important;
+            margin: 0 !important;
         }
 
         .form-section {
-            flex: 1;
+            width: 700px !important; /* Spacious form as requested */
+            flex-shrink: 0 !important;
         }
 
         /* iPhone Preview */
@@ -588,41 +590,93 @@
 
         .iphone-mockup {
             background: #000;
-            border-radius: 40px;
-            padding: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), inset 0 0 0 8px #000;
-            max-width: 320px;
-            width: 100%;
-            margin: 0 auto;
+            border-radius: 46px;
+            padding: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), inset 0 0 0 4px #000;
+            width: 300px !important; /* Fixed width to prevent resizing */
+            flex-shrink: 0 !important;
+            margin: 0;
+            position: relative;
+        }
+
+        /* Simplified Progress Card - No Bar */
+        .progress-modal {
+            display: none;
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            background: rgba(15, 23, 42, 0.5) !important;
+            backdrop-filter: blur(4px) !important;
+            z-index: 9999 !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        .progress-card {
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            width: 400px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        .progress-icon {
+            width: 80px;
+            height: 80px;
+            background: #dcfce7;
+            color: #16a34a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 24px;
+        }
+
+        .progress-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+        .progress-status {
+            color: #64748b;
+            font-size: 14px;
         }
 
         .iphone-screen {
             background: white;
-            border-radius: 35px;
+            border-radius: 30px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
             height: 580px;
+            position: relative;
         }
 
         .iphone-notch {
             background: #000;
-            width: 132px;
-            height: 28px;
-            border-radius: 999px;
-            margin: 12px auto 4px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin: 10px auto 6px;
             flex-shrink: 0;
         }
 
         .iphone-status-bar {
             background: #fff;
-            padding: 8px 16px 6px;
+            padding: 6px 16px 4px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             font-size: 11px;
             font-weight: 600;
             color: #000;
+            flex-shrink: 0;
         }
 
         .status-left, .status-right {
@@ -642,9 +696,10 @@
         .iphone-header {
             background: #fff;
             color: #666;
-            padding: 16px 18px 10px;
+            padding: 12px 18px 8px;
             font-size: 9px;
             text-align: center;
+            flex-shrink: 0;
         }
 
         .iphone-header-label {
@@ -658,6 +713,20 @@
         .iphone-header-text {
             font-size: 9px;
             color: #6B7280;
+        }
+
+        .iphone-header-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            margin: 0 auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 45%, #991b1b 100%);
+            color: white;
+            box-shadow: 0 8px 20px rgba(185, 28, 28, 0.2);
+            font-size: 14px;
         }
 
         .iphone-header-info {
@@ -675,17 +744,17 @@
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            align-items: center;
+            align-items: flex-start;
             justify-content: flex-start;
-            padding: 18px 24px 24px;
+            padding: 14px 20px 20px;
             background: #fff;
         }
 
         #messagePreview {
             width: 100%;
             display: flex;
-            justify-content: center;
-            margin-top: 18px;
+            justify-content: flex-start;
+            margin-top: 6px;
         }
 
         .message-bubble {
@@ -697,14 +766,16 @@
             word-wrap: break-word;
             line-height: 1.5;
             font-size: 14px;
-            text-align: center;
+            text-align: left;
             box-shadow: 0 4px 12px rgba(185, 28, 28, 0.28);
+            margin-right: auto;
         }
 
         .message-bubble.empty {
             background: linear-gradient(135deg, #ef4444 0%, #dc2626 45%, #991b1b 100%);
             color: white;
             font-style: normal;
+            margin-right: auto;
         }
 
         .message-time {
@@ -714,7 +785,7 @@
         .typing-indicator {
             display: flex;
             gap: 4px;
-            margin-top: auto;
+            margin-top: 12px;
             margin-bottom: 10px;
             align-self: flex-start;
             background: #fff;
@@ -723,15 +794,105 @@
             box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
         }
 
-        .preview-home-bar {
-            width: 120px;
-            height: 5px;
-            border-radius: 999px;
-            background: #111827;
-            margin-top: auto;
-            margin-bottom: 6px;
-            align-self: center;
+        .preview-send-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: auto auto 8px;
             flex-shrink: 0;
+        }
+
+        .preview-send-outline {
+            width: 260px;
+            height: 42px;
+            border-radius: 999px;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(135deg, #ef4444 0%, #dc2626 45%, #991b1b 100%) border-box;
+            border: 2px solid transparent;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5px 0 14px;
+            transition: all 0.3s ease;
+        }
+
+        /* Remove gradient when typing/focused */
+        .preview-send-outline:focus-within {
+            background: #fff !important;
+            background-image: none !important;
+            border: 2px solid #dc2626 !important;
+            box-shadow: 0 0 0 1px rgba(220, 38, 38, 0.1) !important;
+        }
+
+        .preview-send-plus {
+            font-size: 18px;
+            color: #dc2626;
+        }
+
+        .preview-send-text {
+            font-size: 13px;
+            color: var(--text-dark);
+            flex: 1;
+            margin-left: 12px;
+            font-weight: 400;
+            background: transparent !important; /* Override global gradient */
+            border: none;
+            outline: none;
+            width: 100%;
+        }
+
+        .preview-send-text::placeholder {
+            color: #94a3b8;
+        }
+
+        #schedule {
+            background: linear-gradient(135deg, #fff 0%, #fff 60%, #fee2e2 100%);
+            border: 1px solid #fca5a5;
+            transition: all 0.3s ease;
+        }
+
+        #schedule:focus {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+        }
+
+        .input-hint {
+            font-size: 11px;
+            color: #6B7280;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        .input-hint span {
+            color: #dc2626;
+        }
+
+        .preview-send-button {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #fff;
+            border: 1px solid #fee2e2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(185, 28, 28, 0.1);
+        }
+
+        .preview-send-button i {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 45%, #991b1b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 14px;
+        }
+
+        .preview-send-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(185, 28, 28, 0.2);
         }
 
         .typing-dot {
@@ -748,6 +909,52 @@
 
         .typing-dot:nth-child(3) {
             animation-delay: 0.4s;
+        }
+
+        .file-btn-gradient {
+            background: linear-gradient(135deg, #fff 0%, #fff 60%, #fee2e2 100%) !important;
+            border: 1px solid #fca5a5 !important;
+            color: #dc2626 !important;
+            padding: 12px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            text-align: center;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        .file-btn-gradient:hover {
+            border-color: #ef4444 !important;
+            background: linear-gradient(135deg, #fff 0%, #fff 40%, #fee2e2 100%) !important;
+            transform: translateY(-1px);
+        }
+
+        .download-link {
+            color: #ef4444;
+            margin-left: 10px;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: opacity 0.2s;
+            font-weight: 500;
+        }
+
+        .download-link:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        @keyframes bubbleSend {
+            0% { transform: translateY(20px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        .bubble-anim {
+            animation: bubbleSend 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
         @keyframes typing {
@@ -793,18 +1000,12 @@
             margin-bottom: 0;
         }
 
-        @media (max-width: 1200px) {
+        @media (max-width: 720px) {
             .form-preview-wrapper {
-                grid-template-columns: 1fr;
+                flex-wrap: wrap !important;
             }
-
-            .preview-section {
-                position: relative;
-                top: 0;
-            }
-
-            .iphone-mockup {
-                max-width: 100%;
+            .form-section, .preview-section {
+                width: 100% !important;
             }
         }
 
@@ -828,7 +1029,59 @@
                 flex-direction: column;
             }
 
-            .btn {
+            }
+
+            .progress-card {
+                background: #fff;
+                padding: 32px;
+                border-radius: 20px;
+                width: 100%;
+                max-width: 400px;
+                text-align: center;
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            }
+
+            .progress-icon {
+                width: 60px;
+                height: 60px;
+                background: #dcfce7; /* Light green background */
+                color: #16a34a; /* Green icon color */
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 24px;
+                margin: 0 auto 20px;
+            }
+
+            .progress-bar-container {
+                width: 100%;
+                height: 12px;
+                background: #f1f5f9;
+                border-radius: 999px;
+                overflow: hidden;
+                margin: 20px 0;
+            }
+
+            .progress-bar-fill {
+                height: 100%;
+                width: 0%;
+                background: linear-gradient(135deg, #10b981 0%, #059669 100%); /* Green gradient */
+                transition: width 0.1s linear;
+            }
+
+            .progress-status {
+                font-size: 14px;
+                font-weight: 600;
+                color: #475569;
+            }
+
+            .progress-title {
+                font-size: 18px;
+                font-weight: 700;
+                color: #1e293b;
+                margin-bottom: 8px;
+            }
                 width: 100%;
                 justify-content: center;
             }
@@ -864,6 +1117,14 @@
                 <a href="/send-sms" class="nav-item active">
                     <i class="fas fa-paper-plane"></i>
                     <span>Send SMS</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-id-badge"></i>
+                    <span>Sender ID</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Template</span>
                 </a>
                 <a href="/reports" class="nav-item">
                     <i class="fas fa-bar-chart"></i>
@@ -933,20 +1194,20 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label for="senderId">Dialog Sender ID *</label>
-                                        <select id="senderId" name="senderId" required>
-                                            <option value="">-- Select Dialog Sender ID --</option>
-                                            <option value="DialogBiz">DialogBiz</option>
-                                            <option value="DialogInfo">DialogInfo</option>
-                                            <option value="DialogOTP">DialogOTP</option>
-                                            <option value="DialogCare">DialogCare</option>
-                                        </select>
+                                        <label for="senderId">Sender ID *</label>
+                                        <input type="text" id="senderId" name="senderId" list="senderSuggestions" placeholder="Enter or select Sender ID" required oninput="updateSenderPreview()">
+                                        <datalist id="senderSuggestions">
+                                            <option value="DialogBiz">
+                                            <option value="DialogInfo">
+                                            <option value="DialogOTP">
+                                            <option value="DialogCare">
+                                        </datalist>
                                     </div>
                                 </div>
 
                                 <div class="form-row">
                                     <div class="form-group">
-                                        <label for="addressBook">Address Book / Contact Group *</label>
+                                        <label for="addressBook">Contact Group *</label>
                                         <select id="addressBook" name="addressBook" required>
                                             <option value="">-- Select Group --</option>
                                             <option value="vip">VIP Customers</option>
@@ -956,6 +1217,13 @@
                                     </div>
 
                                     <div class="form-group">
+                                        <label for="schedule">Schedule Time</label>
+                                        <input type="datetime-local" id="schedule" name="schedule">
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
                                         <label for="messageType">Message Type *</label>
                                         <select id="messageType" name="messageType" required>
                                             <option value="">-- Select Type --</option>
@@ -964,34 +1232,48 @@
                                             <option value="otp">OTP/Security</option>
                                         </select>
                                     </div>
+                                    <div class="form-group">
+                                        <!-- Placeholder for symmetry -->
+                                    </div>
                                 </div>
 
                                 <div class="form-group">
                                     <label>Upload Contact List (CSV/Excel)</label>
-                                    <div class="file-upload-btn" onclick="document.getElementById('csvFile').click()">
-                                        <i class="fas fa-cloud-upload-alt"></i> Drop files or click to upload CSV/Excel
+                                    <div class="file-btn-gradient" onclick="document.getElementById('csvFile').click()">
+                                        <i class="fas fa-cloud-upload-alt"></i> Select Contact List
                                     </div>
-                                    <input type="file" id="csvFile" name="csvFile" accept=".csv,.xlsx,.xls" onchange="handleFileUpload(this)">
-                                    <div class="file-list" id="fileList"></div>
+                                    <input type="file" id="csvFile" name="csvFile" accept=".csv,.xlsx,.xls" style="display: none;" onchange="handleFileUpload(this)">
+                                    <p id="csvFileName" class="input-hint" style="font-weight: 400; display: flex; align-items: center;">No files chosen</p>
                                 </div>
 
                                 <div class="form-group">
                                     <label for="phoneInput">Add Phone Numbers Manually</label>
                                     <div class="phone-input-wrapper">
-                                        <input type="tel" id="phoneInput" name="phoneInput" placeholder="Enter phone number (e.g., +1234567890)" onkeypress="handlePhoneKeypress(event)">
+                                        <input type="tel" id="phoneInput" name="phoneInput" placeholder="Ex: 947XXXXXXXX" maxlength="11" onkeypress="handlePhoneKeypress(event)">
                                         <button type="button" class="btn-add-phone" onclick="addPhone()">
                                             <i class="fas fa-plus"></i> Add
                                         </button>
                                     </div>
+                                    <p class="input-hint">Use comma to separate numbers Ex: <span style="color: #dc2626; font-weight: 600;">947XXXXXXXX</span> (11 digits required)</p>
                                     <div class="phone-list" id="phoneList"></div>
                                 </div>
 
-                                <div class="form-group">
-                                    <label for="message">SMS Content *</label>
-                                    <textarea id="message" name="message" placeholder="Type your SMS message here..." onkeyup="updateCharCount()" required></textarea>
-                                    <div class="char-count">
-                                        <div><span id="charCount">0</span> / 160 characters</div>
-                                        <div id="smsCount">1 SMS</div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="message">SMS Content *</label>
+                                        <textarea id="message" name="message" placeholder="Type your SMS message here..." onkeyup="updateCharCount()" required></textarea>
+                                        <div class="char-count">
+                                            <div><span id="charCount">0</span> / 160 characters</div>
+                                            <div id="smsCount">1 SMS</div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="blockFile">Block Number File</label>
+                                        <div class="file-btn-gradient" onclick="document.getElementById('blockFile').click()">
+                                            <i class="fas fa-ban"></i> Select Block List
+                                        </div>
+                                        <input type="file" id="blockFile" name="blockFile" accept=".csv,.xlsx,.xls" style="display: none;" onchange="updateBlockFileName(this)">
+                                        <p id="blockFileName" class="input-hint" style="font-weight: 400; display: flex; align-items: center;">No files chosen</p>
                                     </div>
                                 </div>
 
@@ -1037,7 +1319,10 @@
                                 </div>
                                 <div class="iphone-header">
                                     <div class="iphone-header-info">
-                                        <div class="iphone-header-label">DIALOG</div>
+                                        <div class="iphone-header-icon">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                        <div class="iphone-header-label" id="previewSenderId">DIALOG</div>
                                         <div class="iphone-header-text">Recipient number</div>
                                     </div>
                                 </div>
@@ -1048,7 +1333,15 @@
                                         <div class="typing-dot"></div>
                                         <div class="typing-dot"></div>
                                     </div>
-                                    <div class="preview-home-bar"></div>
+                                    <div class="preview-send-area">
+                                        <div class="preview-send-outline">
+                                            <i class="fas fa-plus preview-send-plus"></i>
+                                            <input type="text" id="previewInput" class="preview-send-text" placeholder="Text Message" onkeyup="syncMessageFromPreview(this)">
+                                            <div class="preview-send-button" onclick="sendPreviewMessage()">
+                                                <i class="fas fa-arrow-up"></i>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1069,6 +1362,25 @@
                         </div>
                     </div>
                 </div>
+            </form>
+        </div>
+
+        <!-- Progress Modal -->
+        <div id="progressModal" class="progress-modal">
+            <div class="progress-card">
+                <div class="progress-icon" id="modalIcon">
+                    <i class="fas fa-paper-plane"></i>
+                </div>
+                <div class="progress-title" id="modalTitle">Sending Campaign...</div>
+                <div class="progress-status" id="modalStatus">Please wait while we process your messages.</div>
+                
+                <div class="progress-bar-container">
+                    <div id="progressBar" class="progress-bar-fill"></div>
+                </div>
+                
+                <div class="progress-status">
+                    <span id="sentCount">0</span> / <span id="totalCount">0</span> Sent
+                </div>
             </div>
         </div>
     </div>
@@ -1077,13 +1389,28 @@
         let uploadedFiles = [];
         let phoneNumbers = [];
 
+        function updateSenderPreview() {
+            const senderId = document.getElementById('senderId');
+            const previewSenderId = document.getElementById('previewSenderId');
+
+            if (!senderId || !previewSenderId) return;
+
+            previewSenderId.textContent = senderId.value || 'DIALOG';
+        }
+
         function updateCharCount() {
             const message = document.getElementById('message');
+            const previewInput = document.getElementById('previewInput');
             const count = document.getElementById('charCount');
             const smsCount = document.getElementById('smsCount');
             const smsCountInfo = document.getElementById('smsCountInfo');
             const length = message.value.length;
             
+            // Sync preview bar
+            if (previewInput) {
+                previewInput.value = message.value;
+            }
+
             count.textContent = length;
             const smsParts = Math.ceil(length / 160) || 1;
             smsCount.textContent = smsParts + ' SMS';
@@ -1114,6 +1441,34 @@
             updateStatusTime();
         }
 
+        function syncMessageFromPreview(el) {
+            const messageTextarea = document.getElementById('message');
+            if (messageTextarea) {
+                messageTextarea.value = el.value;
+                updateCharCount();
+            }
+        }
+
+        function sendPreviewMessage() {
+            const previewInput = document.getElementById('previewInput');
+            const previewDiv = document.getElementById('messagePreview');
+            
+            if (!previewInput || !previewInput.value.trim()) return;
+
+            // Trigger animation on the bubble
+            const bubble = previewDiv.querySelector('.message-bubble');
+            if (bubble) {
+                bubble.classList.remove('bubble-anim');
+                void bubble.offsetWidth; // Trigger reflow
+                bubble.classList.add('bubble-anim');
+            }
+
+            // Optional: Clear input after "sending" to mimic real app
+            // previewInput.value = '';
+            // document.getElementById('message').value = '';
+            // updateCharCount();
+        }
+
         function updateStatusTime() {
             const now = new Date();
             const hours = String(now.getHours()).padStart(2, '0');
@@ -1122,9 +1477,17 @@
         }
 
         function handleFileUpload(input) {
+            const display = document.getElementById('csvFileName');
             if (input.files && input.files[0]) {
-                uploadedFiles.push(input.files[0].name);
-                renderFileList();
+                const file = input.files[0];
+                const url = URL.createObjectURL(file);
+                display.innerHTML = `✓ ${file.name} <a href="${url}" download="${file.name}" class="download-link"><i class="fas fa-download"></i> Download</a>`;
+                display.style.color = 'var(--success)';
+                uploadedFiles = [file.name];
+            } else {
+                display.innerHTML = 'No files chosen';
+                display.style.color = '#6B7280';
+                uploadedFiles = [];
             }
         }
 
@@ -1142,19 +1505,44 @@
 
         function addPhone() {
             const input = document.getElementById('phoneInput');
-            const phone = input.value.trim();
-            if (!phone) return alert('Please enter a phone number');
-            if (phoneNumbers.includes(phone)) return alert('This number is already added');
-            phoneNumbers.push(phone);
+            let value = input.value.trim();
+            if (!value) return;
+
+            // Allow comma-separated multiple entries
+            const inputs = value.split(',').map(v => v.trim()).filter(v => v !== '');
+            
+            let addedCount = 0;
+            for (let phone of inputs) {
+                // Strict Validation: Must be 11 digits and start with 94
+                if (phone.length !== 11) {
+                    alert(`Invalid length: ${phone}. Must be exactly 11 digits including 94.`);
+                    continue;
+                }
+                if (!phone.startsWith('94')) {
+                    alert(`Invalid format: ${phone}. Must start with 94.`);
+                    continue;
+                }
+                if (!/^\d+$/.test(phone)) {
+                    alert(`Invalid characters: ${phone}. Only digits are allowed.`);
+                    continue;
+                }
+
+                if (!phoneNumbers.includes(phone)) {
+                    phoneNumbers.push(phone);
+                    addedCount++;
+                }
+            }
+            
             input.value = '';
             renderPhoneList();
             updateRecipientCount();
 
-            // Show success message
-            const successMsg = document.getElementById('successMessage');
-            successMsg.textContent = `✓ ${phone} added successfully`;
-            successMsg.classList.add('show');
-            setTimeout(() => successMsg.classList.remove('show'), 2000);
+            if (addedCount > 0) {
+                const successMsg = document.getElementById('successMessage');
+                successMsg.textContent = `✓ ${addedCount} number(s) added successfully`;
+                successMsg.classList.add('show');
+                setTimeout(() => successMsg.classList.remove('show'), 2000);
+            }
         }
 
         function handlePhoneKeypress(event) {
@@ -1221,14 +1609,16 @@ Sending test SMS to ${testPhonePrompt}...
             setTimeout(() => successMsg.classList.remove('show'), 4000);
         }
 
-        function handleSubmit(event) {
+        async function handleSubmit(event) {
             event.preventDefault();
             const form = document.getElementById('sendSmsForm');
             if (!form.checkValidity()) {
                 alert('Please fill in all required fields');
                 return;
             }
-            if (phoneNumbers.length === 0 && uploadedFiles.length === 0) {
+            
+            const recipients = phoneNumbers.length + (document.getElementById('csvFile').files.length ? 100 : 0);
+            if (recipients === 0) {
                 alert('Please add phone numbers or upload a contact list');
                 return;
             }
@@ -1237,32 +1627,98 @@ Sending test SMS to ${testPhonePrompt}...
             const campaignName = document.getElementById('campaignName').value;
             const senderId = document.getElementById('senderId').value;
             const message = document.getElementById('message').value;
-            const recipients = phoneNumbers.length;
-            const smsCount = document.getElementById('smsCountInfo').textContent;
-            const estimatedCost = document.getElementById('estimatedCost').textContent;
+            const schedule = document.getElementById('schedule').value;
 
-            // Create confirmation message
-            const confirmMsg = `
-📋 Campaign Confirmation
+            // Show Progress Modal (No Bar)
+            const modal = document.getElementById('progressModal');
+            const sentCountLabel = document.getElementById('sentCount');
+            const totalCountLabel = document.getElementById('totalCount');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalIcon = document.getElementById('modalIcon');
 
-Campaign Name: ${campaignName}
-Sender ID: ${senderId}
-Recipients: ${recipients}
-SMS Count: ${smsCount}
-Estimated Cost: ${estimatedCost}
+            modal.style.display = 'flex';
+            totalCountLabel.textContent = recipients;
+            sentCountLabel.textContent = '0';
+            modalTitle.textContent = 'Sending Campaign...';
+            modalIcon.innerHTML = '<i class="fas fa-paper-plane"></i>';
 
-Message Preview:
-"${message}"
+            // Simulate Sending Progress
+            let sent = 0;
+            const step = Math.ceil(recipients / 50) || 1;
+            
+            const progressInterval = setInterval(() => {
+                sent += step;
+                if (sent >= recipients) {
+                    sent = recipients;
+                    clearInterval(progressInterval);
+                    completeSubmission();
+                }
+                sentCountLabel.textContent = sent;
+            }, 100);
 
-Do you want to proceed?
-            `;
+            async function completeSubmission() {
+                try {
+                    const response = await fetch('/send-sms', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                        },
+                        body: JSON.stringify({
+                            campaign_name: campaignName,
+                            sender_id: senderId,
+                            message: message,
+                            recipients: recipients,
+                            recipients_list: phoneNumbers.join(', '),
+                            schedule: schedule
+                        })
+                    });
 
-            if (confirm(confirmMsg)) {
-                const successMsg = document.getElementById('successMessage');
-                successMsg.textContent = `✓ MSG Send Successful! Campaign "${campaignName}" sent to ${recipients} recipients.`;
-                successMsg.classList.add('show');
-                setTimeout(() => successMsg.classList.remove('show'), 4000);
-                resetForm();
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        modalIcon.innerHTML = '<i class="fas fa-check"></i>';
+                        modalIcon.style.background = '#dcfce7';
+                        modalIcon.style.color = '#16a34a';
+                        modalTitle.textContent = 'Campaign Successful!';
+                        
+                        setTimeout(() => {
+                            modal.style.display = 'none';
+                            // Reset icon for next time
+                            modalIcon.innerHTML = '<i class="fas fa-paper-plane"></i>';
+                            modalIcon.style.background = '#dcfce7';
+                            modalIcon.style.color = '#16a34a';
+                            resetForm();
+                        }, 3000);
+                    } else {
+                        throw new Error(result.message);
+                    }
+                } catch (error) {
+                    modal.style.display = 'none';
+                    alert('Error: ' + error.message);
+                }
+            }
+        }
+
+        function resetFileDisplays() {
+            // Reset Contact List display
+            const csvDisplay = document.getElementById('csvFileName');
+            if (csvDisplay) {
+                csvDisplay.innerHTML = 'No files chosen';
+                csvDisplay.style.color = '#6B7280';
+            }
+            
+            // Reset Block List display
+            const blockDisplay = document.getElementById('blockFileName');
+            if (blockDisplay) {
+                blockDisplay.innerHTML = 'No files chosen';
+                blockDisplay.style.color = '#6B7280';
+            }
+
+            // Reset preview input
+            const previewInput = document.getElementById('previewInput');
+            if (previewInput) {
+                previewInput.value = '';
             }
         }
 
@@ -1270,23 +1726,33 @@ Do you want to proceed?
             document.getElementById('sendSmsForm').reset();
             uploadedFiles = [];
             phoneNumbers = [];
-            renderFileList();
+            resetFileDisplays();
             renderPhoneList();
+            updateSenderPreview();
             updateCharCount();
             updateRecipientCount();
+            updateMessagePreview();
+            
+            // Hide progress
+            document.getElementById('inlineProgress').style.display = 'none';
         }
 
         function clearMessageAndPhones() {
-            // Clear only message and phone numbers
+            // Clear message, phones, and files
             document.getElementById('message').value = '';
+            document.getElementById('phoneInput').value = '';
+            document.getElementById('csvFile').value = '';
+            document.getElementById('blockFile').value = '';
+            
             phoneNumbers = [];
             uploadedFiles = [];
             
             // Update UI
+            resetFileDisplays();
             renderPhoneList();
-            renderFileList();
             updateCharCount();
             updateRecipientCount();
+            updateMessagePreview();
 
             // Show confirmation
             const successMsg = document.getElementById('successMessage');
@@ -1304,6 +1770,19 @@ Do you want to proceed?
             document.getElementById('userDropdown').classList.toggle('show');
         }
 
+        function updateBlockFileName(input) {
+            const display = document.getElementById('blockFileName');
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                const url = URL.createObjectURL(file);
+                display.innerHTML = `✓ ${file.name} <a href="${url}" download="${file.name}" class="download-link"><i class="fas fa-download"></i> Download</a>`;
+                display.style.color = 'var(--success)';
+            } else {
+                display.innerHTML = 'No files chosen';
+                display.style.color = '#6B7280';
+            }
+        }
+
         function handleLogout() {
             alert('Logout');
             document.getElementById('userDropdown').classList.remove('show');
@@ -1316,6 +1795,11 @@ Do you want to proceed?
                 previewLabel.textContent = 'Dialog SMS Preview';
             }
 
+            const senderId = document.getElementById('senderId');
+            if (senderId) {
+                senderId.addEventListener('change', updateSenderPreview);
+            }
+
             document.addEventListener('click', function(event) {
                 const userMenu = document.querySelector('.user-menu');
                 const userDropdown = document.getElementById('userDropdown');
@@ -1325,11 +1809,26 @@ Do you want to proceed?
                 }
             });
 
+            updateSenderPreview();
             updateMessagePreview();
             updateStatusTime();
             // Update time every minute
             setInterval(updateStatusTime, 60000);
         });
     </script>
+    <!-- Progress Modal (Restored without bar) -->
+    <div id="progressModal" class="progress-modal">
+        <div class="progress-card">
+            <div class="progress-icon" id="modalIcon">
+                <i class="fas fa-paper-plane"></i>
+            </div>
+            <div class="progress-title" id="modalTitle">Sending Campaign...</div>
+            <div class="progress-status" id="modalStatus">Please wait while we process your messages.</div>
+            <div style="margin-top: 15px; font-weight: 600; color: #16a34a;">
+                <span id="sentCount">0</span> / <span id="totalCount">0</span> Sent
+            </div>
+        </div>
+    </div>
+
 </body>
 </html>
