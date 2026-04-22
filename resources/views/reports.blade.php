@@ -332,23 +332,57 @@
         }
 
         .card.stat-card {
-            background: linear-gradient(135deg, #ef4444 0%, #dc2626 45%, #991b1b 100%);
             border: none;
             color: white;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
         }
+
+        /* 4 Different Gradients */
+        .stat-card-1 { background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); } /* Red */
+        .stat-card-2 { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); } /* Blue */
+        .stat-card-3 { background: linear-gradient(135deg, #10b981 0%, #047857 100%); } /* Green */
+        .stat-card-4 { background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); } /* Purple */
 
         .card.stat-card .card-title {
             color: rgba(255, 255, 255, 0.9);
+            position: relative;
+            z-index: 2;
         }
 
         .card.stat-card .card-value {
             color: white;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Decorative Circles */
+        .card-circle {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: -20px;
+            right: -20px;
+            z-index: 0;
+        }
+
+        .card-circle-small {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            bottom: -10px;
+            left: 20%;
+            z-index: 0;
         }
 
         .card.stat-card:hover {
-            border-color: transparent;
-            box-shadow: 0 8px 20px rgba(185, 28, 28, 0.3);
-            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 45%, #7f1d1d 100%);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
         }
 
         .chart-card {
@@ -478,6 +512,14 @@
                     <i class="fas fa-paper-plane"></i>
                     <span>Send SMS</span>
                 </a>
+                <a href="/sender-id" class="nav-item">
+                    <i class="fas fa-id-badge"></i>
+                    <span>Sender ID</span>
+                </a>
+                <a href="/templates" class="nav-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Templates</span>
+                </a>
                 <a href="/reports" class="nav-item active">
                     <i class="fas fa-chart-bar"></i>
                     <span>Reports</span>
@@ -550,19 +592,27 @@
 
                 <!-- Report Stats -->
                 <div class="grid">
-                    <div class="card stat-card">
+                    <div class="card stat-card stat-card-1">
+                        <div class="card-circle"></div>
+                        <div class="card-circle-small"></div>
                         <div class="card-title">Total Campaigns</div>
                         <div class="card-value">156</div>
                     </div>
-                    <div class="card stat-card">
+                    <div class="card stat-card stat-card-2">
+                        <div class="card-circle"></div>
+                        <div class="card-circle-small"></div>
                         <div class="card-title">Total SMS Sent</div>
                         <div class="card-value">1.2M</div>
                     </div>
-                    <div class="card stat-card">
+                    <div class="card stat-card stat-card-3">
+                        <div class="card-circle"></div>
+                        <div class="card-circle-small"></div>
                         <div class="card-title">Average Delivery</div>
                         <div class="card-value">97.8%</div>
                     </div>
-                    <div class="card stat-card">
+                    <div class="card stat-card stat-card-4">
+                        <div class="card-circle"></div>
+                        <div class="card-circle-small"></div>
                         <div class="card-title">Total Revenue</div>
                         <div class="card-value">$24,580</div>
                     </div>

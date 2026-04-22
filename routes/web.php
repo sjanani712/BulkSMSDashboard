@@ -28,6 +28,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return view('settings');
     })->name('settings');
 
+    Route::get('/sender-id', function () {
+        return view('sender-id');
+    })->name('sender-id');
+
+    Route::get('/templates', function () {
+        return view('templates');
+    })->name('templates');
+
     Route::get('/send-message', function () {
         return Inertia::render('SendMessage');
     })->name('send-message');

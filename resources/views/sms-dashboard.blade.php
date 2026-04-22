@@ -84,19 +84,6 @@
             gap: 8px;
         }
 
-        .sidebar-nav::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        .sidebar-nav::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        .sidebar-nav::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 3px;
-        }
-
         .nav-item {
             display: flex;
             align-items: center;
@@ -123,11 +110,6 @@
             box-shadow: inset 3px 0 0 var(--accent);
         }
 
-        .nav-item i {
-            width: 20px;
-            text-align: center;
-        }
-
         .sidebar-footer {
             padding: 16px 20px;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -137,7 +119,6 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            cursor: pointer;
         }
 
         .user-avatar {
@@ -151,60 +132,14 @@
             font-size: 18px;
         }
 
-        .user-info {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .user-name {
-            font-size: 13px;
-            font-weight: 600;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .user-role {
-            font-size: 11px;
-            color: rgba(255, 255, 255, 0.7);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        /* Main Content */
-        .main-content {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
         /* Top Bar */
         .topbar {
-            background: var(--card-bg);
+            background: white;
             border-bottom: 1px solid var(--border);
             padding: 16px 24px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-        }
-
-        .topbar-left {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            flex: 1;
-        }
-
-        .menu-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--primary);
-            font-size: 20px;
-            cursor: pointer;
         }
 
         .search-box {
@@ -215,7 +150,7 @@
             border-radius: 8px;
             padding: 8px 12px;
             flex: 1;
-            max-width: 300px;
+            max-width: 400px;
         }
 
         .search-box input {
@@ -224,47 +159,6 @@
             outline: none;
             font-size: 14px;
             flex: 1;
-            color: var(--text-dark);
-        }
-
-        .search-box input::placeholder {
-            color: var(--text-light);
-        }
-
-        .topbar-right {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .icon-btn {
-            background: none;
-            border: none;
-            color: var(--text-light);
-            font-size: 18px;
-            cursor: pointer;
-            transition: color 0.3s ease;
-            position: relative;
-        }
-
-        .icon-btn:hover {
-            color: var(--primary);
-        }
-
-        .badge {
-            position: absolute;
-            top: -8px;
-            right: -8px;
-            background: var(--danger);
-            color: white;
-            font-size: 10px;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 600;
         }
 
         /* Content Area */
@@ -274,24 +168,6 @@
             padding: 24px;
         }
 
-        .content::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        .content::-webkit-scrollbar-track {
-            background: var(--light-bg);
-        }
-
-        .content::-webkit-scrollbar-thumb {
-            background: var(--border);
-            border-radius: 4px;
-        }
-
-        .content::-webkit-scrollbar-thumb:hover {
-            background: var(--text-light);
-        }
-
-        /* Header */
         .header {
             margin-bottom: 28px;
         }
@@ -299,20 +175,13 @@
         .header-top {
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 20px;
+            align-items: center;
+            margin-bottom: 8px;
         }
 
         .header-title {
             font-size: 28px;
             font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 4px;
-        }
-
-        .header-subtitle {
-            font-size: 14px;
-            color: var(--text-light);
         }
 
         .header-actions {
@@ -325,181 +194,140 @@
             border-radius: 8px;
             border: none;
             font-size: 14px;
-            font-weight: 500;
+            font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s ease;
             display: inline-flex;
             align-items: center;
             gap: 8px;
+            transition: all 0.3s ease;
         }
 
-        .btn-primary {
-            background: linear-gradient(135deg, #ef4444 0%, #dc2626 45%, #991b1b 100%);
-            color: white;
-        }
+        .btn-primary { background: var(--danger); color: white; }
+        .btn-secondary { background: white; border: 1px solid var(--border); }
 
-        .btn-primary:hover {
-            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 45%, #7f1d1d 100%);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(185, 28, 28, 0.3);
-        }
-
-        .btn-secondary {
-            background: var(--light-bg);
-            color: var(--text-dark);
-            border: 1px solid var(--border);
-        }
-
-        .btn-secondary:hover {
-            background: white;
-            border-color: var(--primary);
-        }
-
-        /* Grid */
-        .grid {
+        /* Stats Grid */
+        .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(4, 1fr);
             gap: 20px;
             margin-bottom: 28px;
         }
 
-        .grid-2 {
-            grid-template-columns: repeat(3, 1fr);
+        .stat-card {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 45%, #991b1b 100%);
+            border-radius: 12px;
+            padding: 24px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
 
-        /* Card */
-        .card {
-            background: var(--card-bg);
+        .stat-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            opacity: 0.9;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .stat-footer {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .stat-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 40px;
+            opacity: 0.2;
+            z-index: 2;
+        }
+
+        /* Decorative Card Circles */
+        .card-circle {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 50%;
+            top: -20px;
+            right: -20px;
+            z-index: 0;
+        }
+
+        .card-circle-2 {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            bottom: -15px;
+            left: 20%;
+            z-index: 0;
+        }
+
+        .card-circle-3 {
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            bottom: -40px;
+            right: 15%;
+            z-index: 0;
+        }
+
+        /* Charts Grid */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .chart-card {
+            background: white;
             border-radius: 12px;
             padding: 20px;
             border: 1px solid var(--border);
-            transition: all 0.3s ease;
-        }
-
-        .card:hover {
-            border-color: var(--primary);
-            box-shadow: 0 4px 12px rgba(185, 28, 28, 0.12);
-        }
-
-        .card-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 12px;
-        }
-
-        .card-title {
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text-light);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .card-value {
-            font-size: 28px;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 8px;
-        }
-
-        .card-footer {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 12px;
-            color: var(--text-light);
-        }
-
-        .card-icon {
-            font-size: 32px;
-            color: var(--primary);
-            opacity: 0.1;
-            margin-bottom: 8px;
-        }
-
-        .card.stat-card {
-            background: linear-gradient(135deg, #ef4444 0%, #dc2626 45%, #991b1b 100%);
-            border: none;
-            color: white;
-        }
-
-        .card.stat-card .card-title {
-            color: rgba(255, 255, 255, 0.9);
-        }
-
-        .card.stat-card .card-value {
-            color: white;
-        }
-
-        .card.stat-card .card-footer {
-            color: rgba(255, 255, 255, 0.8);
-        }
-
-        .card.stat-card .card-icon {
-            color: white;
-            opacity: 0.2;
-        }
-
-        .card.stat-card:hover {
-            border-color: transparent;
-            box-shadow: 0 8px 20px rgba(185, 28, 28, 0.3);
-            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 45%, #7f1d1d 100%);
-        }
-
-        .stat-change {
-            color: var(--success);
-            font-weight: 600;
-        }
-
-        .stat-change.negative {
-            color: var(--danger);
-        }
-
-        /* Chart Card */
-        .chart-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 16px;
-            border: 1px solid var(--border);
-            grid-column: span 1;
-            height: 400px;
+            height: 380px;
             display: flex;
             flex-direction: column;
         }
-        
-        .chart-card canvas {
-            flex: 1;
+
+        .chart-header {
+            margin-bottom: 15px;
         }
 
-        .chart-placeholder {
-            height: 250px;
-            background: linear-gradient(135deg, var(--light-bg) 0%, rgba(239, 68, 68, 0.08) 100%);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .chart-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
             color: var(--text-light);
-            font-size: 14px;
+            letter-spacing: 0.5px;
         }
 
-        /* Table */
+        .chart-container {
+            flex: 1;
+            position: relative;
+        }
+
+        /* Table Card */
         .table-card {
-            background: var(--card-bg);
+            background: white;
             border-radius: 12px;
-            padding: 20px;
+            padding: 24px;
             border: 1px solid var(--border);
-        }
-
-        .table-title {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 16px;
-            color: var(--text-dark);
-        }
-
-        .table-wrapper {
-            overflow-x: auto;
+            margin-bottom: 28px;
         }
 
         table {
@@ -508,169 +336,42 @@
         }
 
         th {
-            background: var(--light-bg);
-            padding: 12px;
             text-align: left;
+            padding: 12px;
             font-size: 12px;
-            font-weight: 600;
-            color: var(--text-light);
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            border-bottom: 1px solid var(--border);
+            color: var(--text-light);
+            border-bottom: 2px solid var(--border);
         }
 
         td {
-            padding: 12px;
+            padding: 16px 12px;
             border-bottom: 1px solid var(--border);
             font-size: 14px;
-            color: var(--text-dark);
-        }
-
-        tr:hover {
-            background: var(--light-bg);
         }
 
         .status-badge {
-            display: inline-block;
             padding: 4px 12px;
             border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
         }
 
-        .status-success {
-            background: rgba(16, 185, 129, 0.1);
-            color: var(--success);
-        }
-
-        .status-pending {
-            background: rgba(245, 158, 11, 0.1);
-            color: var(--warning);
-        }
-
-        .status-failed {
-            background: rgba(239, 68, 68, 0.1);
-            color: var(--danger);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .sidebar {
-                position: absolute;
-                left: -280px;
-                height: 100vh;
-                z-index: 1000;
-                transition: left 0.3s ease;
-            }
-
-            .sidebar.active {
-                left: 0;
-            }
-
-            .menu-toggle {
-                display: block;
-            }
-
-            .grid {
-                grid-template-columns: 1fr;
-            }
-
-            .grid-2 {
-                grid-template-columns: 1fr;
-            }
-
-            .chart-card {
-                grid-column: span 1;
-            }
-
-            .header-top {
-                flex-direction: column;
-            }
-
-            .header-actions {
-                width: 100%;
-                margin-top: 16px;
-            }
-
-            .header-actions .btn {
-                flex: 1;
-                justify-content: center;
-            }
-
-            .search-box {
-                max-width: none;
-            }
-
-            .topbar-right {
-                gap: 12px;
-            }
-
-            .topbar {
-                padding: 12px 16px;
-            }
-
-            .content {
-                padding: 16px;
-            }
-
-            .header-title {
-                font-size: 22px;
-            }
-        }
-
-        /* Animations */
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .card, .chart-card, .table-card {
-            animation: slideIn 0.3s ease;
-        }
-
-        /* Dark Mode Support */
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --light-bg: #1F2937;
-                --card-bg: #111827;
-                --text-dark: #F3F4F6;
-                --text-light: #D1D5DB;
-                --border: #374151;
-            }
-
-            .search-box {
-                background: #374151;
-            }
-
-            .search-box input {
-                color: #F3F4F6;
-            }
-
-            table tr:hover {
-                background: #374151;
-            }
-
-            th {
-                background: #374151;
-            }
+        @media (max-width: 1200px) {
+            .charts-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
         }
     </style>
 </head>
 <body>
     <div class="container">
         <!-- Sidebar -->
-        <aside class="sidebar" id="sidebar">
+        <aside class="sidebar">
             <div class="sidebar-header">
                 <div class="logo">📱</div>
                 <div class="sidebar-title">BulkSMS</div>
             </div>
-
             <nav class="sidebar-nav">
                 <a href="/dashboard" class="nav-item active">
                     <i class="fas fa-chart-line"></i>
@@ -680,7 +381,14 @@
                     <i class="fas fa-paper-plane"></i>
                     <span>Send SMS</span>
                 </a>
-
+                <a href="/sender-id" class="nav-item">
+                    <i class="fas fa-id-badge"></i>
+                    <span>Sender ID</span>
+                </a>
+                <a href="/templates" class="nav-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Templates</span>
+                </a>
                 <a href="/reports" class="nav-item">
                     <i class="fas fa-chart-bar"></i>
                     <span>Reports</span>
@@ -690,184 +398,156 @@
                     <span>Settings</span>
                 </a>
             </nav>
-
             <div class="sidebar-footer">
                 <div class="user-profile">
                     <div class="user-avatar">👤</div>
-                    <div class="user-info">
-                        <div class="user-name">Janani Suthan</div>
-                        <div class="user-role">Administrator</div>
+                    <div style="flex: 1;">
+                        <div style="font-size: 13px; font-weight: 600;">Janani Suthan</div>
+                        <div style="font-size: 11px; opacity: 0.7;">Administrator</div>
                     </div>
                 </div>
             </div>
         </aside>
 
         <!-- Main Content -->
-        <div class="main-content">
-            <!-- Top Bar -->
+        <div style="flex: 1; display: flex; flex-direction: column; overflow: hidden;">
             <div class="topbar">
-                <div class="topbar-left">
-                    <button class="menu-toggle" onclick="toggleSidebar()" id="menuToggle">
-                        <i class="fas fa-bars"></i>
-                    </button>
-                    <div class="search-box">
-                        <i class="fas fa-search" style="color: var(--text-light)"></i>
-                        <input type="text" placeholder="Search campaigns, templates...">
-                    </div>
+                <div class="search-box">
+                    <i class="fas fa-search" style="color: var(--text-light)"></i>
+                    <input type="text" placeholder="Search campaigns, templates...">
                 </div>
-                <div class="topbar-right">
-                    <button class="icon-btn" title="Notifications">
-                        <i class="fas fa-bell"></i>
-                        <span class="badge">3</span>
-                    </button>
-                    <button class="icon-btn" title="Messages">
-                        <i class="fas fa-envelope"></i>
-                        <span class="badge">5</span>
-                    </button>
-                    <button class="icon-btn" title="Settings">
-                        <i class="fas fa-sliders-h"></i>
-                    </button>
+                <div style="display: flex; gap: 20px; align-items: center;">
+                    <div style="position: relative;">
+                        <i class="fas fa-bell" style="color: var(--text-light); cursor: pointer;"></i>
+                        <span style="position: absolute; top: -8px; right: -8px; background: var(--danger); color: white; font-size: 9px; padding: 2px 5px; border-radius: 10px;">3</span>
+                    </div>
+                    <div style="position: relative;">
+                        <i class="fas fa-envelope" style="color: var(--text-light); cursor: pointer;"></i>
+                        <span style="position: absolute; top: -8px; right: -8px; background: var(--danger); color: white; font-size: 9px; padding: 2px 5px; border-radius: 10px;">5</span>
+                    </div>
+                    <i class="fas fa-sliders-h" style="color: var(--text-light); cursor: pointer;"></i>
                 </div>
             </div>
 
-            <!-- Content Area -->
             <div class="content">
-                <!-- Header -->
                 <div class="header">
                     <div class="header-top">
                         <div>
                             <h1 class="header-title">Dashboard</h1>
-                            <p class="header-subtitle">Welcome back! Here's your SMS campaign overview.</p>
+                            <p style="color: var(--text-light);">Welcome back! Here's your SMS campaign overview.</p>
                         </div>
                         <div class="header-actions">
-                            <button class="btn btn-secondary">
-                                <i class="fas fa-download"></i>
-                                Export
-                            </button>
-                            <button class="btn btn-primary" onclick="window.location.href='/send-sms'">
-                                <i class="fas fa-plus"></i>
-                                New Campaign
-                            </button>
+                            <button class="btn btn-secondary"><i class="fas fa-download"></i> Export</button>
+                            <button class="btn btn-primary"><i class="fas fa-plus"></i> New Campaign</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Stats Grid -->
-                <div class="grid">
-                    <div class="card stat-card">
-                        <div class="card-icon"><i class="fas fa-paper-plane"></i></div>
-                        <div class="card-title">Total SMS Sent</div>
-                        <div class="card-value">24,580</div>
-                        <div class="card-footer">
-                            <span class="stat-change">↑ 12.5%</span>
-                            <span>vs last month</span>
-                        </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="card-circle"></div>
+                        <div class="card-circle-2"></div>
+                        <div class="card-circle-3"></div>
+                        <i class="fas fa-paper-plane stat-icon"></i>
+                        <div class="stat-title">Total SMS Sent</div>
+                        <div class="stat-value">24,580</div>
+                        <div class="stat-footer"><span style="color: #4ade80; font-weight: 700;">↑ 12.5%</span> vs last month</div>
                     </div>
-
-                    <div class="card stat-card">
-                        <div class="card-icon"><i class="fas fa-check-circle"></i></div>
-                        <div class="card-title">Delivery Rate</div>
-                        <div class="card-value">98.2%</div>
-                        <div class="card-footer">
-                            <span class="stat-change">↑ 2.1%</span>
-                            <span>vs last month</span>
-                        </div>
+                    <div class="stat-card">
+                        <div class="card-circle"></div>
+                        <div class="card-circle-2"></div>
+                        <div class="card-circle-3"></div>
+                        <i class="fas fa-check-circle stat-icon"></i>
+                        <div class="stat-title">Delivery Rate</div>
+                        <div class="stat-value">98.2%</div>
+                        <div class="stat-footer"><span style="color: #4ade80; font-weight: 700;">↑ 2.1%</span> vs last month</div>
                     </div>
-
-                    <div class="card stat-card">
-                        <div class="card-icon"><i class="fas fa-mouse-pointer"></i></div>
-                        <div class="card-title">Click Rate</div>
-                        <div class="card-value">34.5%</div>
-                        <div class="card-footer">
-                            <span class="stat-change">↑ 5.2%</span>
-                            <span>vs last month</span>
-                        </div>
+                    <div class="stat-card">
+                        <div class="card-circle"></div>
+                        <div class="card-circle-2"></div>
+                        <div class="card-circle-3"></div>
+                        <i class="fas fa-mouse-pointer stat-icon"></i>
+                        <div class="stat-title">Click Rate</div>
+                        <div class="stat-value">34.5%</div>
+                        <div class="stat-footer"><span style="color: #4ade80; font-weight: 700;">↑ 5.2%</span> vs last month</div>
                     </div>
-
-                    <div class="card stat-card">
-                        <div class="card-icon"><i class="fas fa-coins"></i></div>
-                        <div class="card-title">Credits Used</div>
-                        <div class="card-value">12,890</div>
-                        <div class="card-footer">
-                            <span class="stat-change negative">↓ 8.3%</span>
-                            <span>vs last month</span>
-                        </div>
+                    <div class="stat-card">
+                        <div class="card-circle"></div>
+                        <div class="card-circle-2"></div>
+                        <div class="card-circle-3"></div>
+                        <i class="fas fa-coins stat-icon"></i>
+                        <div class="stat-title">Credits Used</div>
+                        <div class="stat-value">12,890</div>
+                        <div class="stat-footer"><span style="color: #fca5a5; font-weight: 700;">↓ 8.3%</span> vs last month</div>
                     </div>
                 </div>
 
-                <!-- Chart Section -->
-                <div class="grid grid-2">
+                <!-- Charts Grid -->
+                <div class="charts-grid">
                     <div class="chart-card">
-                        <div class="card-title" style="margin-bottom: 16px;">SMS Delivery Trend</div>
-                        <canvas id="lineChart"></canvas>
+                        <div class="chart-header"><h3 class="chart-title">SMS Delivery Trend</h3></div>
+                        <div class="chart-container"><canvas id="lineChart"></canvas></div>
                     </div>
-
-                    <div class="chart-card" style="height: 340px;">
-                        <div class="card-title" style="margin-bottom: 16px;">Delivery Status</div>
-                        <canvas id="pieChart"></canvas>
-                    </div>
-
                     <div class="chart-card">
-                        <div class="card-title" style="margin-bottom: 16px;">Campaign Performance</div>
-                        <canvas id="barChart"></canvas>
+                        <div class="chart-header"><h3 class="chart-title">Delivery Status</h3></div>
+                        <div class="chart-container"><canvas id="doughnutChart"></canvas></div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header"><h3 class="chart-title">Campaign Performance</h3></div>
+                        <div class="chart-container"><canvas id="barChart"></canvas></div>
                     </div>
                 </div>
 
-                <!-- Recent Campaigns -->
+                <!-- Recent Campaigns Table -->
                 <div class="table-card">
-                    <div class="table-title">Recent Campaigns</div>
-                    <div class="table-wrapper">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Recent Campaigns</h3>
+                    </div>
+                    <div style="overflow-x: auto; margin-top: 15px;">
                         <table>
                             <thead>
                                 <tr>
                                     <th>Campaign Name</th>
-                                    <th>Recipients</th>
-                                    <th>Sent</th>
+                                    <th>Date</th>
+                                    <th>Recipient Count</th>
                                     <th>Delivered</th>
                                     <th>Status</th>
-                                    <th>Created</th>
+                                    <th style="text-align: right;">Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td><strong>Spring Promotion</strong></td>
-                                    <td>5,200</td>
-                                    <td>5,200</td>
-                                    <td>5,112</td>
-                                    <td><span class="status-badge status-success">Completed</span></td>
-                                    <td>2024-04-10</td>
+                                    <td style="font-weight: 600;">Spring Promo 2024</td>
+                                    <td>Apr 20, 2024</td>
+                                    <td>5,000</td>
+                                    <td>4,800</td>
+                                    <td><span class="status-badge" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">Completed</span></td>
+                                    <td style="text-align: right;"><i class="fas fa-ellipsis-h" style="color: var(--text-light); cursor: pointer;"></i></td>
                                 </tr>
                                 <tr>
-                                    <td><strong>Flash Sale Alert</strong></td>
+                                    <td style="font-weight: 600;">Flash Sale Announcement</td>
+                                    <td>Apr 18, 2024</td>
                                     <td>3,800</td>
-                                    <td>3,800</td>
-                                    <td>3,724</td>
-                                    <td><span class="status-badge status-success">Completed</span></td>
-                                    <td>2024-04-09</td>
+                                    <td>3,700</td>
+                                    <td><span class="status-badge" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">Completed</span></td>
+                                    <td style="text-align: right;"><i class="fas fa-ellipsis-h" style="color: var(--text-light); cursor: pointer;"></i></td>
                                 </tr>
                                 <tr>
-                                    <td><strong>Newsletter April</strong></td>
-                                    <td>8,950</td>
-                                    <td>8,950</td>
-                                    <td>8,761</td>
-                                    <td><span class="status-badge status-pending">In Progress</span></td>
-                                    <td>2024-04-08</td>
+                                    <td style="font-weight: 600;">Monthly Newsletter</td>
+                                    <td>Apr 15, 2024</td>
+                                    <td>8,800</td>
+                                    <td>8,500</td>
+                                    <td><span class="status-badge" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">Completed</span></td>
+                                    <td style="text-align: right;"><i class="fas fa-ellipsis-h" style="color: var(--text-light); cursor: pointer;"></i></td>
                                 </tr>
                                 <tr>
-                                    <td><strong>Customer Feedback</strong></td>
-                                    <td>2,100</td>
-                                    <td>2,100</td>
-                                    <td>1,995</td>
-                                    <td><span class="status-badge status-success">Completed</span></td>
-                                    <td>2024-04-07</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Product Launch</strong></td>
-                                    <td>6,500</td>
-                                    <td>0</td>
-                                    <td>0</td>
-                                    <td><span class="status-badge status-failed">Failed</span></td>
-                                    <td>2024-04-06</td>
+                                    <td style="font-weight: 600;">Customer Feedback Survey</td>
+                                    <td>Apr 10, 2024</td>
+                                    <td>2,000</td>
+                                    <td>1,900</td>
+                                    <td><span class="status-badge" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">Processing</span></td>
+                                    <td style="text-align: right;"><i class="fas fa-ellipsis-h" style="color: var(--text-light); cursor: pointer;"></i></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -878,263 +558,44 @@
     </div>
 
     <script>
-        function setActive(element, page) {
-            document.querySelectorAll('.nav-item').forEach(item => {
-                item.classList.remove('active');
-            });
-            element.classList.add('active');
-            
-            const titles = {
-                'dashboard': 'Dashboard',
-                'campaigns': 'Campaigns',
-                'templates': 'Templates',
-                'address-book': 'Address Book',
-                'reports': 'Reports',
-                'settings': 'Settings'
-            };
-            document.querySelector('.header-title').textContent = titles[page] || 'Dashboard';
-            closeSidebar();
-        }
-
-        function toggleSidebar() {
-            const sidebar = document.getElementById('sidebar');
-            sidebar.classList.toggle('active');
-        }
-
-        function closeSidebar() {
-            const sidebar = document.getElementById('sidebar');
-            sidebar.classList.remove('active');
-        }
-
-        document.addEventListener('click', function(event) {
-            const sidebar = document.getElementById('sidebar');
-            const menuToggle = document.getElementById('menuToggle');
-            
-            if (window.innerWidth <= 768) {
-                if (!sidebar.contains(event.target) && !menuToggle.contains(event.target)) {
-                    closeSidebar();
-                }
-            }
+        // Line Chart
+        const lineCtx = document.getElementById('lineChart').getContext('2d');
+        new Chart(lineCtx, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [
+                    { label: 'Sent', data: [3200, 3800, 3000, 4200, 4800, 3500, 2900], borderColor: '#ef4444', backgroundColor: 'rgba(239, 68, 68, 0.1)', fill: true, tension: 0.4 },
+                    { label: 'Delivered', data: [3000, 3700, 2900, 4100, 4700, 3400, 2800], borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.1)', fill: true, tension: 0.4 }
+                ]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top', align: 'end' } } }
         });
 
-        document.querySelectorAll('.nav-item').forEach(item => {
-            item.addEventListener('mouseenter', function() {
-                this.style.transform = 'translateX(4px)';
-            });
-            item.addEventListener('mouseleave', function() {
-                this.style.transform = 'translateX(0)';
-            });
+        // Doughnut Chart
+        const doughnutCtx = document.getElementById('doughnutChart').getContext('2d');
+        new Chart(doughnutCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Delivered', 'Failed', 'Pending'],
+                datasets: [{ data: [75, 15, 10], backgroundColor: ['#10b981', '#ef4444', '#f59e0b'], borderWidth: 0, cutout: '55%' }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
         });
 
-        // Initialize Charts
-        document.addEventListener('DOMContentLoaded', function() {
-            initializeLineChart();
-            initializePieChart();
-            initializeBarChart();
+        // Bar Chart
+        const barCtx = document.getElementById('barChart').getContext('2d');
+        new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Promo 1', 'Sale', 'News', 'Feedback', 'Launch'],
+                datasets: [
+                    { label: 'Sent', data: [5000, 3800, 8800, 2000, 6500], backgroundColor: '#ef4444' },
+                    { label: 'Delivered', data: [4800, 3700, 8500, 1900, 6300], backgroundColor: '#10b981' }
+                ]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top', align: 'end' } } }
         });
-
-        function initializeLineChart() {
-            const ctx = document.getElementById('lineChart').getContext('2d');
-            new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-                    datasets: [
-                        {
-                            label: 'SMS Sent',
-                            data: [3200, 3800, 3100, 4200, 4800, 3500, 2900],
-                            borderColor: '#dc2626',
-                            backgroundColor: 'rgba(220, 38, 38, 0.12)',
-                            borderWidth: 3,
-                            fill: true,
-                            tension: 0.4,
-                            pointRadius: 6,
-                            pointBackgroundColor: '#dc2626',
-                            pointBorderColor: '#fff',
-                            pointBorderWidth: 2,
-                            pointHoverRadius: 8,
-                            pointHoverBackgroundColor: '#991b1b'
-                        },
-                        {
-                            label: 'SMS Delivered',
-                            data: [3100, 3680, 3020, 4100, 4680, 3400, 2800],
-                            borderColor: '#10B981',
-                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
-                            borderWidth: 3,
-                            fill: false,
-                            tension: 0.4,
-                            pointRadius: 6,
-                            pointBackgroundColor: '#10B981',
-                            pointBorderColor: '#fff',
-                            pointBorderWidth: 2,
-                            pointHoverRadius: 8,
-                            pointHoverBackgroundColor: '#059669'
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: true,
-                    plugins: {
-                        legend: {
-                            position: 'top',
-                            labels: {
-                                font: { size: 10, weight: 'bold' },
-                                color: '#6B7280',
-                                padding: 15,
-                                usePointStyle: true
-                            }
-                        }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            max: 5000,
-                            ticks: {
-                                color: '#6B7280',
-                                font: { size: 9 },
-                                callback: function(value) {
-                                    return value.toLocaleString();
-                                }
-                            },
-                            grid: {
-                                color: 'rgba(229, 231, 235, 0.5)',
-                                drawBorder: false
-                            }
-                        },
-                        x: {
-                            ticks: {
-                                color: '#6B7280',
-                                font: { size: 9 }
-                            },
-                            grid: {
-                                display: false,
-                                drawBorder: false
-                            }
-                        }
-                    }
-                }
-            });
-        }
-
-        function initializePieChart() {
-            const ctx = document.getElementById('pieChart').getContext('2d');
-            new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Delivered', 'Failed', 'Pending'],
-                    datasets: [
-                        {
-                            data: [92, 5, 3],
-                            backgroundColor: [
-                                '#10B981',
-                                '#EF4444',
-                                '#F59E0B'
-                            ],
-                            borderColor: '#fff',
-                            borderWidth: 2,
-                            hoverBorderWidth: 3
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: {
-                                font: { size: 10, weight: 'bold' },
-                                color: '#6B7280',
-                                padding: 15,
-                                usePointStyle: true
-                            }
-                        }
-                    }
-                }
-            });
-        }
-
-        function initializeBarChart() {
-            const ctx = document.getElementById('barChart').getContext('2d');
-            new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: ['Spring Promo', 'Flash Sale', 'Newsletter', 'Feedback', 'Product Launch'],
-                    datasets: [
-                        {
-                            label: 'Sent',
-                            data: [5200, 3800, 8950, 2100, 6500],
-                            backgroundColor: '#dc2626',
-                            borderColor: '#991b1b',
-                            borderWidth: 1,
-                            borderRadius: 8,
-                            hoverBackgroundColor: '#991b1b'
-                        },
-                        {
-                            label: 'Delivered',
-                            data: [5112, 3724, 8761, 1995, 0],
-                            backgroundColor: '#10B981',
-                            borderColor: '#059669',
-                            borderWidth: 1,
-                            borderRadius: 8,
-                            hoverBackgroundColor: '#059669'
-                        },
-                        {
-                            label: 'Failed',
-                            data: [88, 76, 189, 105, 6500],
-                            backgroundColor: '#EF4444',
-                            borderColor: '#DC2626',
-                            borderWidth: 1,
-                            borderRadius: 8,
-                            hoverBackgroundColor: '#DC2626'
-                        }
-                    ]
-                },
-                options: {
-                    indexAxis: 'x',
-                    responsive: true,
-                    maintainAspectRatio: true,
-                    plugins: {
-                        legend: {
-                            position: 'top',
-                            labels: {
-                                font: { size: 10, weight: 'bold' },
-                                color: '#6B7280',
-                                padding: 15,
-                                usePointStyle: true
-                            }
-                        }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            ticks: {
-                                color: '#6B7280',
-                                font: { size: 9 },
-                                callback: function(value) {
-                                    return value.toLocaleString();
-                                }
-                            },
-                            grid: {
-                                color: 'rgba(229, 231, 235, 0.5)',
-                                drawBorder: false
-                            }
-                        },
-                        x: {
-                            ticks: {
-                                color: '#6B7280',
-                                font: { size: 9 }
-                            },
-                            grid: {
-                                display: false,
-                                drawBorder: false
-                            }
-                        }
-                    }
-                }
-            });
-        }
     </script>
 </body>
 </html>

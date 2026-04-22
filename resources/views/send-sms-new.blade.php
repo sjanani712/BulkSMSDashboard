@@ -1118,13 +1118,13 @@
                     <i class="fas fa-paper-plane"></i>
                     <span>Send SMS</span>
                 </a>
-                <a href="#" class="nav-item">
+                <a href="/sender-id" class="nav-item">
                     <i class="fas fa-id-badge"></i>
                     <span>Sender ID</span>
                 </a>
-                <a href="#" class="nav-item">
+                <a href="/templates" class="nav-item">
                     <i class="fas fa-file-alt"></i>
-                    <span>Template</span>
+                    <span>Templates</span>
                 </a>
                 <a href="/reports" class="nav-item">
                     <i class="fas fa-bar-chart"></i>
@@ -1249,7 +1249,7 @@
                                 <div class="form-group">
                                     <label for="phoneInput">Add Phone Numbers Manually</label>
                                     <div class="phone-input-wrapper">
-                                        <input type="tel" id="phoneInput" name="phoneInput" placeholder="Ex: 947XXXXXXXX" maxlength="11" onkeypress="handlePhoneKeypress(event)">
+                                        <input type="text" id="phoneInput" name="phoneInput" placeholder="Ex: 947XXXXXXXX, 947YYYYYYYY" onkeypress="handlePhoneKeypress(event)">
                                         <button type="button" class="btn-add-phone" onclick="addPhone()">
                                             <i class="fas fa-plus"></i> Add
                                         </button>
