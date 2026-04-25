@@ -79,7 +79,18 @@
             position: relative;
             overflow: hidden;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
         }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-card.blue { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 45%, #1e40af 100%); }
+        .stat-card.green { background: linear-gradient(135deg, #10b981 0%, #059669 45%, #047857 100%); }
+        .stat-card.orange { background: linear-gradient(135deg, #f59e0b 0%, #d97706 45%, #b45309 100%); }
 
         .stat-title {
             font-size: 11px;
@@ -236,7 +247,7 @@
 
                 <!-- Stats Grid -->
                 <div class="stats-grid">
-                    <div class="stat-card">
+                    <div class="stat-card blue">
                         <div class="card-circle"></div>
                         <div class="card-circle-2"></div>
                         <div class="card-circle-3"></div>
@@ -244,7 +255,7 @@
                         <div class="stat-title">Total IDs</div>
                         <div class="stat-value" id="totalCount">2</div>
                     </div>
-                    <div class="stat-card">
+                    <div class="stat-card green">
                         <div class="card-circle"></div>
                         <div class="card-circle-2"></div>
                         <div class="card-circle-3"></div>
@@ -252,7 +263,7 @@
                         <div class="stat-title">Approved</div>
                         <div class="stat-value" id="approvedCount">2</div>
                     </div>
-                    <div class="stat-card">
+                    <div class="stat-card orange">
                         <div class="card-circle"></div>
                         <div class="card-circle-2"></div>
                         <div class="card-circle-3"></div>

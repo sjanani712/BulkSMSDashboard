@@ -65,7 +65,7 @@
         /* Stats Grid */
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: 20px;
             margin-bottom: 28px;
         }
@@ -78,7 +78,18 @@
             position: relative;
             overflow: hidden;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
         }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-card.blue { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 45%, #1e40af 100%); }
+        .stat-card.purple { background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 45%, #5b21b6 100%); }
+        .stat-card.green { background: linear-gradient(135deg, #10b981 0%, #059669 45%, #047857 100%); }
 
         .stat-title {
             font-size: 11px;
@@ -188,6 +199,27 @@
             background: white; width: 550px; border-radius: 16px; padding: 32px;
             box-shadow: 0 20px 50px rgba(0,0,0,0.2);
         }
+
+        /* Trash Styles */
+        .trash-btn { background: #fee2e2; color: #991b1b; }
+        .trash-btn:hover { background: #fecaca; }
+        .trash-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px; border-bottom: 1px solid var(--border);
+        }
+        .trash-item:last-child { border-bottom: none; }
+        .trash-info { flex: 1; }
+        .trash-actions { display: flex; gap: 12px; color: var(--text-light); }
+        .trash-actions i { cursor: pointer; transition: color 0.2s; }
+        .trash-actions i:hover { color: var(--primary); }
+
+        .trash-footer {
+            margin-top: 40px;
+            padding: 24px;
+            display: flex;
+            justify-content: center;
+            border-top: 1px dashed var(--border);
+        }
     </style>
 </head>
 <body>
@@ -238,20 +270,22 @@
                         <h1 style="font-size: 24px;">SMS Library</h1>
                         <p style="color: var(--text-light); font-size: 14px;">Save time by using pre-written message templates.</p>
                     </div>
-                    <button class="btn btn-primary" onclick="openCreateModal()"><i class="fas fa-plus"></i> New Template</button>
+                    <div style="display: flex; gap: 12px;">
+                        <button class="btn btn-primary" onclick="openCreateModal()"><i class="fas fa-plus"></i> New Template</button>
+                    </div>
                 </div>
 
                 <!-- Stats Grid -->
                 <div class="stats-grid">
-                    <div class="stat-card">
+                    <div class="stat-card blue">
                         <div class="card-circle"></div>
                         <div class="card-circle-2"></div>
                         <div class="card-circle-3"></div>
                         <i class="fas fa-file-alt stat-icon"></i>
                         <div class="stat-title">Total Templates</div>
-                        <div class="stat-value" id="totalTmpls">1</div>
+                        <div class="stat-value" id="totalTmpls">3</div>
                     </div>
-                    <div class="stat-card">
+                    <div class="stat-card purple">
                         <div class="card-circle"></div>
                         <div class="card-circle-2"></div>
                         <div class="card-circle-3"></div>
@@ -259,18 +293,26 @@
                         <div class="stat-title">Promotional</div>
                         <div class="stat-value" id="promoTmpls">1</div>
                     </div>
-                    <div class="stat-card">
+                    <div class="stat-card orange">
+                        <div class="card-circle"></div>
+                        <div class="card-circle-2"></div>
+                        <div class="card-circle-3"></div>
+                        <i class="fas fa-shield-alt stat-icon"></i>
+                        <div class="stat-title">Security</div>
+                        <div class="stat-value" id="securityTmpls">1</div>
+                    </div>
+                    <div class="stat-card green">
                         <div class="card-circle"></div>
                         <div class="card-circle-2"></div>
                         <div class="card-circle-3"></div>
                         <i class="fas fa-exchange-alt stat-icon"></i>
                         <div class="stat-title">Transactional</div>
-                        <div class="stat-value" id="transTmpls">0</div>
+                        <div class="stat-value" id="transTmpls">1</div>
                     </div>
                 </div>
 
                 <div class="template-grid" id="templateGrid">
-                    <!-- Static Sample Card with full icons -->
+                    <!-- Static Sample 1: Promotional -->
                     <div class="template-card">
                         <div class="template-tag">Promotional</div>
                         <h4 style="font-size: 16px;">Spring Sale Alert</h4>
@@ -284,6 +326,42 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- Static Sample 2: Security -->
+                    <div class="template-card">
+                        <div class="template-tag" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">Security</div>
+                        <h4 style="font-size: 16px;">Verification Code (OTP)</h4>
+                        <p class="template-content">"Your verification code is 452938. This code will expire in 5 minutes. Please do not share this code with anyone for security purposes."</p>
+                        <div class="template-footer">
+                            <span style="font-size: 11px; color: var(--text-light);">118 Characters</span>
+                            <div class="template-actions">
+                                <i class="fas fa-edit" onclick="alert('This is a protected sample template.')"></i>
+                                <i class="fas fa-copy" onclick="handleCopy('Your verification code is 452938. This code will expire in 5 minutes. Please do not share this code with anyone for security purposes.')"></i>
+                                <i class="fas fa-trash" onclick="alert('This is a protected sample template.')"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Static Sample 3: Transactional -->
+                    <div class="template-card">
+                        <div class="template-tag" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">Transactional</div>
+                        <h4 style="font-size: 16px;">Order Shipped Update</h4>
+                        <p class="template-content">"Great news! Your order #10294 has been shipped and is on its way. You can track your package here: bit.ly/track-order. Thank you!"</p>
+                        <div class="template-footer">
+                            <span style="font-size: 11px; color: var(--text-light);">122 Characters</span>
+                            <div class="template-actions">
+                                <i class="fas fa-edit" onclick="alert('This is a protected sample template.')"></i>
+                                <i class="fas fa-copy" onclick="handleCopy('Great news! Your order #10294 has been shipped and is on its way. You can track your package here: bit.ly/track-order. Thank you!')"></i>
+                                <i class="fas fa-trash" onclick="alert('This is a protected sample template.')"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="trash-footer">
+                    <button class="btn trash-btn" onclick="openTrashModal()">
+                        <i class="fas fa-trash-alt"></i> View Deleted Templates (Trash Bin)
+                    </button>
                 </div>
             </div>
         </div>
@@ -322,6 +400,25 @@
         </div>
     </div>
 
+    <!-- Trash Modal -->
+    <div id="trashModal" class="modal-overlay">
+        <div class="modal" style="width: 600px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                <div>
+                    <h2 style="font-size: 20px; font-weight: 700;">Trash Bin</h2>
+                    <p style="color: var(--text-light); font-size: 13px;">Restore deleted templates or remove them permanently.</p>
+                </div>
+                <button class="btn" onclick="closeTrashModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="trashList" style="max-height: 400px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px;">
+                <!-- Deleted items will appear here -->
+            </div>
+            <div style="margin-top: 24px; text-align: right;">
+                <button class="btn btn-secondary" onclick="closeTrashModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         function openCreateModal() {
             document.getElementById('modalTitle').innerText = 'Create New Template';
@@ -347,30 +444,166 @@
 
         function closeModal() { document.getElementById('templateModal').style.display = 'none'; }
 
+        function openTrashModal() {
+            refreshTrashList();
+            document.getElementById('trashModal').style.display = 'flex';
+        }
+
+        function closeTrashModal() {
+            document.getElementById('trashModal').style.display = 'none';
+        }
+
+        function refreshTrashList() {
+            var trashList = document.getElementById('trashList');
+            var saved = localStorage.getItem('deletedTemplates');
+            var deleted = saved ? JSON.parse(saved) : [];
+
+            if (deleted.length === 0) {
+                trashList.innerHTML = '<div style="padding: 40px; text-align: center; color: var(--text-light); font-size: 14px;">Trash is empty</div>';
+                return;
+            }
+
+            trashList.innerHTML = deleted.map((item, index) => `
+                <div class="trash-item">
+                    <div class="trash-info">
+                        <div style="font-weight: 600; font-size: 14px;">${item.name}</div>
+                        <div style="font-size: 11px; color: var(--text-light);">${item.cat}</div>
+                    </div>
+                    <div class="trash-actions">
+                        <i class="fas fa-undo-alt" title="Restore" onclick="handleRestore(${index})"></i>
+                        <i class="fas fa-trash" title="Delete Permanently" onclick="handlePermanentDelete(${index})"></i>
+                    </div>
+                </div>
+            `).join('');
+        }
+
         function refreshGrid() {
             var grid = document.getElementById('templateGrid');
-            // Keep the first static card
-            var staticCard = grid.firstElementChild.outerHTML;
-            grid.innerHTML = staticCard;
+            
+            // Collect static cards first
+            var staticCards = '';
+            var cards = grid.querySelectorAll('.template-card');
+            // We know we have 3 static cards now
+            for(var i=0; i<3; i++) {
+                if(cards[i]) staticCards += cards[i].outerHTML;
+            }
+            grid.innerHTML = staticCards;
 
             var saved = localStorage.getItem('smsTemplates');
             var tmpls = saved ? JSON.parse(saved) : [];
             
             // Calculate Stats
-            var total = 1 + tmpls.length; // Including static sample
-            var promo = 1; // Static one is promotional
-            var trans = 0;
+            var total = 3 + tmpls.length; // Including 3 static samples
+            var promo = 1; 
+            var security = 1;
+            var trans = 1;
 
             for (var i = 0; i < tmpls.length; i++) {
                 addTemplateToGrid(tmpls[i].name, tmpls[i].cat, tmpls[i].content, i);
                 if (tmpls[i].cat === 'Promotional') promo++;
+                else if (tmpls[i].cat === 'Security') security++;
                 else if (tmpls[i].cat === 'Transactional') trans++;
             }
 
             // Update Cards
             document.getElementById('totalTmpls').innerText = total;
             document.getElementById('promoTmpls').innerText = promo;
+            document.getElementById('securityTmpls').innerText = security;
             document.getElementById('transTmpls').innerText = trans;
+        }
+
+        function handleSaveTemplate() {
+            var name = document.getElementById('tmplName').value;
+            var cat = document.getElementById('tmplCat').value;
+            var content = document.getElementById('tmplContent').value;
+            var editIndex = document.getElementById('editIndex').value;
+
+            if (!name || !content) {
+                alert('Please fill all fields');
+                return;
+            }
+
+            var saved = localStorage.getItem('smsTemplates');
+            var tmpls = saved ? JSON.parse(saved) : [];
+
+            if (editIndex == '-1') {
+                tmpls.push({ name: name, cat: cat, content: content });
+            } else {
+                tmpls[editIndex] = { name: name, cat: cat, content: content };
+            }
+
+            localStorage.setItem('smsTemplates', JSON.stringify(tmpls));
+            closeModal();
+            refreshGrid();
+            showBanner('Template has been saved successfully');
+        }
+
+        function handleDelete(index) {
+            if (!confirm('Move to trash bin?')) return;
+            
+            var saved = localStorage.getItem('smsTemplates');
+            var tmpls = JSON.parse(saved);
+            var item = tmpls[index];
+
+            // Move to deletedTemplates
+            var deletedSaved = localStorage.getItem('deletedTemplates');
+            var deleted = deletedSaved ? JSON.parse(deletedSaved) : [];
+            deleted.push(item);
+            localStorage.setItem('deletedTemplates', JSON.stringify(deleted));
+
+            // Remove from main templates
+            tmpls.splice(index, 1);
+            localStorage.setItem('smsTemplates', JSON.stringify(tmpls));
+            
+            refreshGrid();
+            showBanner('Template moved to trash bin');
+        }
+
+        function handleRestore(index) {
+            var deletedSaved = localStorage.getItem('deletedTemplates');
+            var deleted = JSON.parse(deletedSaved);
+            var item = deleted[index];
+
+            // Move back to smsTemplates
+            var saved = localStorage.getItem('smsTemplates');
+            var tmpls = saved ? JSON.parse(saved) : [];
+            tmpls.push(item);
+            localStorage.setItem('smsTemplates', JSON.stringify(tmpls));
+
+            // Remove from trash
+            deleted.splice(index, 1);
+            localStorage.setItem('deletedTemplates', JSON.stringify(deleted));
+
+            refreshTrashList();
+            refreshGrid();
+            showBanner('Template restored successfully');
+        }
+
+        function handlePermanentDelete(index) {
+            if (!confirm('This will permanently delete the template. Proceed?')) return;
+            
+            var deletedSaved = localStorage.getItem('deletedTemplates');
+            var deleted = JSON.parse(deletedSaved);
+            
+            deleted.splice(index, 1);
+            localStorage.setItem('deletedTemplates', JSON.stringify(deleted));
+            
+            refreshTrashList();
+        }
+
+        function handleCopy(text) {
+            navigator.clipboard.writeText(text).then(function() {
+                showBanner("Copied to clipboard!");
+            }, function(err) {
+                alert("Could not copy text: ", err);
+            });
+        }
+
+        function showBanner(text) {
+            var banner = document.getElementById('successBanner');
+            document.getElementById('bannerText').innerText = text;
+            banner.style.display = 'flex';
+            setTimeout(function() { banner.style.display = 'none'; }, 3000);
         }
 
         function addTemplateToGrid(name, cat, content, index) {
@@ -394,63 +627,13 @@
             grid.insertBefore(newCard, grid.children[1] || null);
         }
 
-        function handleSaveTemplate() {
-            var name = document.getElementById('tmplName').value;
-            var cat = document.getElementById('tmplCat').value;
-            var content = document.getElementById('tmplContent').value;
-            var editIndex = parseInt(document.getElementById('editIndex').value);
-
-            if (!name || !content) {
-                alert("Please fill in all fields");
-                return;
-            }
-
-            var saved = localStorage.getItem('smsTemplates') || '[]';
-            var tmplsArray = JSON.parse(saved);
-
-            if (editIndex > -1) {
-                tmplsArray[editIndex] = { name: name, cat: cat, content: content };
-                showBanner("editted successfully");
-            } else {
-                tmplsArray.push({ name: name, cat: cat, content: content });
-                showBanner("Template has been saved successfully");
-            }
-
-            localStorage.setItem('smsTemplates', JSON.stringify(tmplsArray));
-            refreshGrid();
-            closeModal();
-        }
-
-        function handleDelete(index) {
-            if (confirm("are you sure to delete?")) {
-                var saved = localStorage.getItem('smsTemplates');
-                var tmplsArray = JSON.parse(saved);
-                tmplsArray.splice(index, 1);
-                localStorage.setItem('smsTemplates', JSON.stringify(tmplsArray));
-                refreshGrid();
-            }
-        }
-
-        function handleCopy(text) {
-            navigator.clipboard.writeText(text).then(function() {
-                showBanner("Copied to clipboard!");
-            }, function(err) {
-                alert("Could not copy text: ", err);
-            });
-        }
-
-        function showBanner(text) {
-            var banner = document.getElementById('successBanner');
-            document.getElementById('bannerText').innerText = text;
-            banner.style.display = 'flex';
-            setTimeout(function() { banner.style.display = 'none'; }, 3000);
-        }
-
         window.onload = refreshGrid;
 
         window.onclick = function(event) {
             var modal = document.getElementById('templateModal');
+            var trashModal = document.getElementById('trashModal');
             if (event.target == modal) { closeModal(); }
+            if (event.target == trashModal) { closeTrashModal(); }
         }
     </script>
 </body>

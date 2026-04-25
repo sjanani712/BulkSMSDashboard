@@ -221,7 +221,19 @@
             position: relative;
             overflow: hidden;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
         }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-card.red { background: linear-gradient(135deg, #ef4444 0%, #dc2626 45%, #991b1b 100%); }
+        .stat-card.blue { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 45%, #1e40af 100%); }
+        .stat-card.green { background: linear-gradient(135deg, #10b981 0%, #059669 45%, #047857 100%); }
+        .stat-card.purple { background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 45%, #5b21b6 100%); }
 
         .stat-title {
             font-size: 11px;
@@ -445,7 +457,7 @@
 
                 <!-- Stats Grid -->
                 <div class="stats-grid">
-                    <div class="stat-card">
+                    <div class="stat-card red">
                         <div class="card-circle"></div>
                         <div class="card-circle-2"></div>
                         <div class="card-circle-3"></div>
@@ -454,7 +466,7 @@
                         <div class="stat-value">24,580</div>
                         <div class="stat-footer"><span style="color: #4ade80; font-weight: 700;">↑ 12.5%</span> vs last month</div>
                     </div>
-                    <div class="stat-card">
+                    <div class="stat-card blue">
                         <div class="card-circle"></div>
                         <div class="card-circle-2"></div>
                         <div class="card-circle-3"></div>
@@ -463,7 +475,7 @@
                         <div class="stat-value">98.2%</div>
                         <div class="stat-footer"><span style="color: #4ade80; font-weight: 700;">↑ 2.1%</span> vs last month</div>
                     </div>
-                    <div class="stat-card">
+                    <div class="stat-card green">
                         <div class="card-circle"></div>
                         <div class="card-circle-2"></div>
                         <div class="card-circle-3"></div>
@@ -472,7 +484,7 @@
                         <div class="stat-value">34.5%</div>
                         <div class="stat-footer"><span style="color: #4ade80; font-weight: 700;">↑ 5.2%</span> vs last month</div>
                     </div>
-                    <div class="stat-card">
+                    <div class="stat-card purple">
                         <div class="card-circle"></div>
                         <div class="card-circle-2"></div>
                         <div class="card-circle-3"></div>
@@ -560,16 +572,56 @@
     <script>
         // Line Chart
         const lineCtx = document.getElementById('lineChart').getContext('2d');
+        
+        // Create Gradients
+        const redGradient = lineCtx.createLinearGradient(0, 0, 0, 400);
+        redGradient.addColorStop(0, 'rgba(239, 68, 68, 0.4)');
+        redGradient.addColorStop(1, 'rgba(239, 68, 68, 0.0)');
+
+        const greenGradient = lineCtx.createLinearGradient(0, 0, 0, 400);
+        greenGradient.addColorStop(0, 'rgba(16, 185, 129, 0.4)');
+        greenGradient.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
+
         new Chart(lineCtx, {
             type: 'line',
             data: {
                 labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
                 datasets: [
-                    { label: 'Sent', data: [3200, 3800, 3000, 4200, 4800, 3500, 2900], borderColor: '#ef4444', backgroundColor: 'rgba(239, 68, 68, 0.1)', fill: true, tension: 0.4 },
-                    { label: 'Delivered', data: [3000, 3700, 2900, 4100, 4700, 3400, 2800], borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.1)', fill: true, tension: 0.4 }
+                    { 
+                        label: 'Sent', 
+                        data: [3200, 3800, 3000, 4200, 4800, 3500, 2900], 
+                        borderColor: '#ef4444', 
+                        backgroundColor: redGradient, 
+                        fill: true, 
+                        tension: 0.4,
+                        borderWidth: 3,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#ef4444'
+                    },
+                    { 
+                        label: 'Delivered', 
+                        data: [3000, 3700, 2900, 4100, 4700, 3400, 2800], 
+                        borderColor: '#10b981', 
+                        backgroundColor: greenGradient, 
+                        fill: true, 
+                        tension: 0.4,
+                        borderWidth: 3,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#10b981'
+                    }
                 ]
             },
-            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top', align: 'end' } } }
+            options: { 
+                responsive: true, 
+                maintainAspectRatio: false, 
+                plugins: { 
+                    legend: { position: 'top', align: 'end' } 
+                },
+                scales: {
+                    y: { beginAtZero: true, grid: { display: false } },
+                    x: { grid: { display: false } }
+                }
+            }
         });
 
         // Doughnut Chart

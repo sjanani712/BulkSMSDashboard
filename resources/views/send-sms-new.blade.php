@@ -836,10 +836,12 @@
             flex: 1;
             margin-left: 12px;
             font-weight: 400;
-            background: transparent !important; /* Override global gradient */
-            border: none;
-            outline: none;
+            background: transparent !important;
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
             width: 100%;
+            padding: 0 !important;
         }
 
         .preview-send-text::placeholder {
